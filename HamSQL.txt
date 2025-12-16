@@ -1,0 +1,75 @@
+// Tạo và gán biến
+DECLARE @x INT(Kiểu dữ liệu)
+SET @x = 0
+
+
+// Vòng lặp
+while ()
+begin
+........
+end
+
+*****************************VIEW**************************************
+// Tạo bảng VIEW
+CREATE VIEW Name_view AS  (Chỉ cần chạy 1 lần)
+
+
+// Cập nhập toàn bộ VIEW 
+ALTER VIEW Name_view AS 
+
+Ví Dụ:
+ALTER VIEW view_student_2000 AS 
+SELECT *
+FROM SinhVien
+WHERE YEAR(NgaySinh) = 2001 AND NoiSinh = N'Thừa Thiên Huế'
+
+
+// Thay đổi giá trị trong VIEW
+UPDATE Name_view
+SET DiaChi(element) = N'abcd'
+
+**********************************PROCEDURE******************************
+// Tạo thủ tục (Procedure) 
+CREATE PROCEDURE(PROC) ten_thu_tuc [@thamso1 Kieudulieu, @thamso2 kieudulieu……]
+AS
+BEGIN
+    Câu lệnh....
+END
+Cách gọi thực thi thủ tục: EXEC
+
+Ví Dụ:
+CREATE PROCEDURE proc_SinhVien_ThongTin @MaSV nvarchar(50)
+AS
+BEGIN
+	SELECT *
+	FROM SinhVien	
+	WHERE MaSinhVien = @MaSV
+END
+EXEC proc_SinhVien_ThongTin @MaSV = 'DHT001003'
+
+// Cập nhật PROC
+ALTER PROCEDURE ten_thu_tuc [@thamso1 Kieudulieu, @thamso2 kieudulieu……]
+
+// TRẢ VỀ OUTPUT
+CREATE PROCEDURE Name @MaSV nvarchar(50), @kq real OUTPUT
+
+
+VÍ DỤ:
+CREATE PROC Chia @sobichia real, @sochia real, @kq real OUTPUT 
+AS
+	IF ( @sochia = 0) PRINT 'DIVISION by zero'
+	ELSE
+		SELECT @kq = @sobichia / @sochia
+
+DECLARE @ketqua real
+EXEC Chia 200,50,@ketqua OUT
+SELECT @ketqua
+
+
+
+
+
+[*******************************************************************************************]
+                            Các hàm xử lí dữ liệu
+- IF NOT EXISTS : Kiểm tra dữ liệu có tồn tại không
+- @@ROWCOUNT : Trả về số dòng tìm thấy trong câu lệnh SELECT
